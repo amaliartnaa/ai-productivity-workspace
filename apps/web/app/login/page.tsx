@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/components/auth-provider";
+import { inputClass, SubmitButton } from "@/components/ui";
 import { getSupabase } from "@/lib/supabase";
 
 function loginErrorMessage(code: string | undefined) {
@@ -54,13 +55,11 @@ export default function LoginPage() {
     );
   }
 
-  const inputClass =
-    "rounded-md border border-zinc-400 bg-transparent px-3 py-2 dark:border-zinc-600";
-
   return (
-    <main className="m-auto w-full max-w-sm p-6">
-      <h1 className="mb-6 text-2xl font-semibold">Sign in</h1>
-      <form method="post" onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <main className="aurora flex flex-1 flex-col items-center justify-center gap-10 px-5 py-16">
+      <h1 className="text-center text-4xl tracking-[-0.02em] sm:text-6xl">Productivity Workspace</h1>
+      <form method="post" onSubmit={handleSubmit} className="flex w-full max-w-sm flex-col gap-5 border border-line bg-surface p-6">
+        <h2 className="text-2xl tracking-[-0.015em]">Sign in</h2>
         <label className="flex flex-col gap-1">
           Email
           <input name="email" type="email" autoComplete="email" required className={inputClass} />
@@ -76,17 +75,11 @@ export default function LoginPage() {
           />
         </label>
         {error && (
-          <p role="alert" className="text-red-700 dark:text-red-400">
+          <p role="alert" className="text-danger">
             {error}
           </p>
         )}
-        <button
-          type="submit"
-          disabled={submitting}
-          className="rounded-md bg-foreground px-4 py-2 font-medium text-background disabled:opacity-60"
-        >
-          {submitting ? "Signing in…" : "Sign in"}
-        </button>
+        <SubmitButton disabled={submitting}>{submitting ? "Signing in…" : "Sign in"}</SubmitButton>
       </form>
     </main>
   );

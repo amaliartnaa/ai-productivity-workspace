@@ -30,22 +30,23 @@ export default function ProtectedLayout({ children }: { children: React.ReactNod
   }
 
   return (
-    <>
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-300 px-6 py-4 dark:border-zinc-700">
-        <span className="font-semibold">Productivity Workspace</span>
+    <div className="relative isolate flex-1">
+      <div aria-hidden="true" className="aurora absolute inset-x-0 top-0 -z-10 h-112" />
+      <header className="flex flex-wrap items-center justify-between gap-4 px-5 py-5 text-sm sm:px-8">
+        <span className="text-lg font-medium">Productivity Workspace</span>
         <div className="flex flex-wrap items-center gap-4">
           {signOutFailed && (
-            <span role="alert" className="text-red-700 dark:text-red-400">
+            <span role="alert" className="text-danger">
               Could not sign out. Try again.
             </span>
           )}
           <span>{auth.user.email}</span>
-          <button type="button" onClick={handleSignOut} className="underline">
+          <button type="button" onClick={handleSignOut} className="cursor-pointer underline underline-offset-4">
             Sign out
           </button>
         </div>
       </header>
       {children}
-    </>
+    </div>
   );
 }
